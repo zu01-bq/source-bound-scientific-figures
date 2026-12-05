@@ -1,0 +1,89 @@
+{
+  "schema_version": "sbfc-spec/v1",
+  "case_id": "synthetic-demo-001",
+  "note": "SYNTHETIC DEMONSTRATION DATA. Values illustrate the interface only; they are not official case material or results.",
+  "figure": {
+    "width_in": 8.0,
+    "height_in": 3.6,
+    "dpi": 300,
+    "grid": [1, 2],
+    "font_family": ["Microsoft YaHei", "Noto Sans CJK SC", "DejaVu Sans"],
+    "font_size": {"title": 11, "axis_label": 9.5, "tick": 9, "legend": 8.5}
+  },
+  "exports": {"formats": ["svg", "pdf", "png"], "dpi": 300, "colorspace": "srgb"},
+  "source_files": [{"path": "example_data.csv", "kind": "table", "version": "synthetic-v1"}],
+  "result_fields": {
+    "figure_title": "Synthetic demonstration: WT/KO response (illustrative values)",
+    "editable_source": "figure.svg",
+    "previews": ["figure.pdf", "figure.png"],
+    "evidence": "mapping.json + validation.json"
+  },
+  "panels": [
+    {
+      "panel_id": "a",
+      "type": "grouped_bar",
+      "title": "A  Grouped bars with SEM",
+      "panel_label": "a",
+      "categories": ["0", "6", "12"],
+      "axes": {"xlabel": "Time (h)", "ylabel": "Response (a.u.)", "ylim": [0, 3.0]},
+      "legend": {"loc": "upper left", "frameon": false},
+      "series": [
+        {
+          "series_id": "WT",
+          "label": "WT",
+          "color": "#2166ac",
+          "source": {"file": "example_data.csv", "column": "WT_mean"},
+          "points": [
+            {"element_id": "bar.a.WT.0h", "category": "0", "value": 0.0, "error": 0.0, "error_kind": "sem", "entity": "WT", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 2, "column": "WT_mean", "cell": "B2", "raw": "0.00", "error_column": "WT_sem"}},
+            {"element_id": "bar.a.WT.6h", "category": "6", "value": 1.2, "error": 0.11, "error_kind": "sem", "entity": "WT", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 3, "column": "WT_mean", "cell": "B3", "raw": "1.20", "error_column": "WT_sem"}},
+            {"element_id": "bar.a.WT.12h", "category": "12", "value": 2.5, "error": 0.2, "error_kind": "sem", "entity": "WT", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 4, "column": "WT_mean", "cell": "B4", "raw": "2.50", "error_column": "WT_sem"}}
+          ]
+        },
+        {
+          "series_id": "KO",
+          "label": "KO",
+          "color": "#b2182b",
+          "source": {"file": "example_data.csv", "column": "KO_mean"},
+          "points": [
+            {"element_id": "bar.a.KO.0h", "category": "0", "value": 0.0, "error": 0.0, "error_kind": "sem", "entity": "KO", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 2, "column": "KO_mean", "cell": "D2", "raw": "0.00", "error_column": "KO_sem"}},
+            {"element_id": "bar.a.KO.6h", "category": "6", "value": 0.74, "error": 0.09, "error_kind": "sem", "entity": "KO", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 3, "column": "KO_mean", "cell": "D3", "raw": "0.74", "error_column": "KO_sem"}},
+            {"element_id": "bar.a.KO.12h", "category": "12", "value": 1.31, "error": 0.14, "error_kind": "sem", "entity": "KO", "sample_size": 3, "unit": "a.u.", "source": {"file": "example_data.csv", "row": 4, "column": "KO_mean", "cell": "D4", "raw": "1.31", "error_column": "KO_sem"}}
+          ]
+        }
+      ],
+      "annotations": [
+        {"element_id": "ann.a.n", "text": "n = 3 per group (synthetic)", "x": 0.03, "y": 0.72, "coordinate": "axes", "ha": "left", "fontsize": 8, "source": {"locator": "spec.sample_size", "file": "example_data.csv"}}
+      ]
+    },
+    {
+      "panel_id": "b",
+      "type": "line",
+      "title": "B  Time course",
+      "panel_label": "b",
+      "axes": {"xlabel": "Time (h)", "ylabel": "Response (a.u.)", "xlim": [0, 12], "ylim": [0, 3.0]},
+      "legend": {"loc": "upper left", "frameon": false},
+      "series": [
+        {
+          "series_id": "WT",
+          "label": "WT",
+          "color": "#2166ac",
+          "points": [
+            {"element_id": "pt.b.WT.0h", "x": 0, "value": 0.0, "source": {"file": "example_data.csv", "row": 2, "column": "WT_mean", "cell": "B2", "raw": "0.00"}},
+            {"element_id": "pt.b.WT.6h", "x": 6, "value": 1.2, "source": {"file": "example_data.csv", "row": 3, "column": "WT_mean", "cell": "B3", "raw": "1.20"}},
+            {"element_id": "pt.b.WT.12h", "x": 12, "value": 2.5, "source": {"file": "example_data.csv", "row": 4, "column": "WT_mean", "cell": "B4", "raw": "2.50"}}
+          ]
+        },
+        {
+          "series_id": "KO",
+          "label": "KO",
+          "color": "#b2182b",
+          "points": [
+            {"element_id": "pt.b.KO.0h", "x": 0, "value": 0.0, "source": {"file": "example_data.csv", "row": 2, "column": "KO_mean", "cell": "D2", "raw": "0.00"}},
+            {"element_id": "pt.b.KO.6h", "x": 6, "value": 0.74, "source": {"file": "example_data.csv", "row": 3, "column": "KO_mean", "cell": "D3", "raw": "0.74"}},
+            {"element_id": "pt.b.KO.12h", "x": 12, "value": 1.31, "source": {"file": "example_data.csv", "row": 4, "column": "KO_mean", "cell": "D4", "raw": "1.31"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

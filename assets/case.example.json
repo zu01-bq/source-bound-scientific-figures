@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-demo-001",
+  "note": "Synthetic interface demonstration only. Not an official contest case and not an answer key.",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "figure_title": {"type": "string"},
+      "editable_source": {"type": "string"},
+      "previews": {"type": "array"},
+      "evidence": {"type": "string"}
+    },
+    "required": ["figure_title", "editable_source", "previews", "evidence"]
+  }
+}
